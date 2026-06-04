@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="DRESS Menu">
+<title>DRESS | hair menu</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{
+  --br:#4a3f32;--brl:#8c7b62;--cr:#f7f3ee;
+  --tx:#2c2520;--tm:#8a7f74;
+  --bd:rgba(74,63,50,.15);--bds:rgba(74,63,50,.35);
+  --wh:#ffffff
+}
+html,body{height:100%;background:var(--cr);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--tx)}
+/* HEADER */
+.hdr{background:var(--wh);border-bottom:.5px solid var(--bd);padding:18px 24px 12px;position:sticky;top:0;z-index:50}
+.sname{font-size:28px;font-weight:500;letter-spacing:.25em;color:var(--br)}
+.ssub{font-size:10px;letter-spacing:.25em;color:var(--tm);margin-top:3px;text-transform:uppercase}
+/* TABS */
+.tabs{background:var(--wh);border-bottom:.5px solid var(--bd);padding:10px 24px;display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:64px;z-index:40}
+.tab{padding:9px 18px;border-radius:999px;border:.5px solid var(--bds);font-size:14px;cursor:pointer;background:transparent;color:var(--tm);transition:all .15s;white-space:nowrap;font-family:inherit}
+.tab.on{background:var(--br);color:#f5f0e8;border-color:var(--br)}
+/* SCROLL */
+.body{padding:20px 24px 100px;overflow-y:auto}
+/* PANELS */
+.panel{display:none}.panel.on{display:block}
+.mtitle-wrap{margin-bottom:14px}
+.aline{width:24px;height:2px;background:var(--brl);border-radius:2px;margin-bottom:6px}
+.mtitle{font-size:20px;font-weight:500;letter-spacing:.05em}
+.slabel{font-size:11px;letter-spacing:.1em;color:var(--tm);margin:18px 0 8px;padding-left:10px;border-left:2px solid var(--brl)}
+.items{display:grid;gap:8px}
+/* ITEM */
+.item{background:var(--wh);border:.5px solid var(--bd);border-radius:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .12s;min-height:56px;-webkit-user-select:none;user-select:none}
+.item:active{transform:scale(.985)}
+.item.on{background:#f0ebe3;border-color:var(--brl)}
+.iname{flex:1;font-size:15px;line-height:1.4}
+.iprice{font-size:15px;font-weight:500;flex-shrink:0;margin-right:8px}
+.icheck{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--bds);flex-shrink:0;position:relative;transition:all .12s}
+.item.on .icheck{background:var(--br);border-color:var(--br)}
+.item.on .icheck::after{content:'';position:absolute;top:4px;left:7px;width:7px;height:11px;border-right:2px solid #f5f0e8;border-bottom:2px solid #f5f0e8;transform:rotate(45deg)}
+/* CART */
+.cart{position:fixed;bottom:0;left:0;right:0;background:var(--wh);border-top:.5px solid var(--bds);padding:14px 24px;display:flex;align-items:center;gap:14px;min-height:68px;z-index:100}
+.chint{flex:1;font-size:13px;color:var(--tm);text-align:center}
+.ctags{flex:1;display:flex;gap:6px;flex-wrap:nowrap;overflow:hidden;display:none}
+.ctag{font-size:11px;background:var(--cr);border:.5px solid var(--bds);border-radius:999px;padding:4px 12px;color:var(--tm);white-space:nowrap;max-width:130px;overflow:hidden;text-overflow:ellipsis;flex-shrink:0}
+.cmore{font-size:11px;color:var(--tm);white-space:nowrap;flex-shrink:0;align-self:center}
+.ctotal{flex-shrink:0;text-align:right}
+.ctlabel{font-size:10px;color:var(--tm);letter-spacing:.05em}
+.ctamt{font-size:24px;font-weight:500;color:var(--br)}
+.creset{flex-shrink:0;font-size:12px;font-family:inherit;color:var(--tm);cursor:pointer;padding:6px 14px;border-radius:999px;border:.5px solid var(--bds);background:transparent;display:none}
+.footer{margin-top:24px;font-size:11px;color:var(--tm);text-align:center}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="sname">DRESS</div>
+  <div class="ssub">hair menu</div>
+</div>
+<div class="tabs" id="tabs">
+  <button class="tab on" onclick="sw(this,'cut')">カット</button>
+  <button class="tab" onclick="sw(this,'color')">カラー</button>
+  <button class="tab" onclick="sw(this,'perm')">パーマ</button>
+  <button class="tab" onclick="sw(this,'str')">ストレート</button>
+  <button class="tab" onclick="sw(this,'trmt')">トリートメント</button>
+  <button class="tab" onclick="sw(this,'spa')">ヘッドスパ</button>
+  <button class="tab" onclick="sw(this,'set')">セット</button>
+</div>
+<div class="body">
+
+  <div id="cut" class="panel on">
+    <div class="mtitle-wrap"><div class="aline"></div><div class="mtitle">カット</div></div>
+    <div class="items">
+      <div class="item" data-id="1" data-price="5800" onclick="toggle(this)"><span class="iname">カット&クレンジングスパ</span><span class="iprice">¥5,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="2" data-price="4800" onclick="toggle(this)"><span class="iname">カット</span><span class="iprice">¥4,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="3" data-price="4320" onclick="toggle(this)"><span class="iname">大学・専門学生</span><span class="iprice">¥4,320</span><span class="icheck"></span></div>
+      <div class="item" data-id="4" data-price="3600" onclick="toggle(this)"><span class="iname">高校生以下</span><span class="iprice">¥3,600</span><span class="icheck"></span></div>
+      <div class="item" data-id="5" data-price="3000" onclick="toggle(this)"><span class="iname">幼児</span><span class="iprice">¥3,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="6" data-price="1000" onclick="toggle(this)"><span class="iname">前髪カット</span><span class="iprice">¥1,000</span><span class="icheck"></span></div>
+    </div>
+  </div>
+
+  <div id="color" class="panel">
+    <div class="mtitle-wrap"><div class="aline"></div><div class="mtitle">カラー</div></div>
+    <div class="slabel">ベーシック</div>
+    <div class="items">
+      <div class="item" data-id="7" data-price="6300" onclick="toggle(this)"><span class="iname">カラー S</span><span class="iprice">¥6,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="8" data-price="11300" onclick="toggle(this)"><span class="iname">Wカラー</span><span class="iprice">¥11,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="9" data-price="6800" onclick="toggle(this)"><span class="iname">マニキュア M</span><span class="iprice">¥6,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="10" data-price="7300" onclick="toggle(this)"><span class="iname">マニキュア L</span><span class="iprice">¥7,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="11" data-price="3300" onclick="toggle(this)"><span class="iname">トナー S</span><span class="iprice">¥3,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="12" data-price="1000" onclick="toggle(this)"><span class="iname">ホイル（1枚）</span><span class="iprice">¥1,000</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">3Dカラー・ホイルワーク</div>
+    <div class="items">
+      <div class="item" data-id="13" data-price="3500" onclick="toggle(this)"><span class="iname">3Dカラー（ホイルワーク）</span><span class="iprice">¥3,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="14" data-price="13500" onclick="toggle(this)"><span class="iname">3D＋オンカラー S</span><span class="iprice">¥13,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="15" data-price="14500" onclick="toggle(this)"><span class="iname">3D＋オンカラー M</span><span class="iprice">¥14,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="16" data-price="15500" onclick="toggle(this)"><span class="iname">3D＋オンカラー L</span><span class="iprice">¥15,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="17" data-price="16500" onclick="toggle(this)"><span class="iname">3D＋オンカラー LL</span><span class="iprice">¥16,500</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">ブリーチ</div>
+    <div class="items">
+      <div class="item" data-id="18" data-price="8500" onclick="toggle(this)"><span class="iname">ブリーチ S</span><span class="iprice">¥8,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="19" data-price="6500" onclick="toggle(this)"><span class="iname">ブリーチ ハチ下 S</span><span class="iprice">¥6,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="20" data-price="7500" onclick="toggle(this)"><span class="iname">ブリーチリタッチ</span><span class="iprice">¥7,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="21" data-price="16500" onclick="toggle(this)"><span class="iname">ブリーチonカラー S</span><span class="iprice">¥16,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="22" data-price="17500" onclick="toggle(this)"><span class="iname">ブリーチonカラー M</span><span class="iprice">¥17,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="23" data-price="18500" onclick="toggle(this)"><span class="iname">ブリーチonカラー L</span><span class="iprice">¥18,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="24" data-price="19500" onclick="toggle(this)"><span class="iname">ブリーチonカラー LL</span><span class="iprice">¥19,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="25" data-price="22500" onclick="toggle(this)"><span class="iname">Wブリーチ ON カラー S</span><span class="iprice">¥22,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="26" data-price="14500" onclick="toggle(this)"><span class="iname">ブリーチリタッチonカラー S</span><span class="iprice">¥14,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="27" data-price="15000" onclick="toggle(this)"><span class="iname">ブリーチリタッチonカラー M</span><span class="iprice">¥15,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="28" data-price="15500" onclick="toggle(this)"><span class="iname">ブリーチリタッチonカラー L</span><span class="iprice">¥15,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="29" data-price="16500" onclick="toggle(this)"><span class="iname">ブリーチリタッチonカラー LL</span><span class="iprice">¥16,500</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">ハイライト・グラデーション</div>
+    <div class="items">
+      <div class="item" data-id="30" data-price="7300" onclick="toggle(this)"><span class="iname">ハイライト（ブリーチなし）</span><span class="iprice">¥7,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="31" data-price="7500" onclick="toggle(this)"><span class="iname">ハイライト（ブリーチ）</span><span class="iprice">¥7,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="32" data-price="5500" onclick="toggle(this)"><span class="iname">グラデーション S</span><span class="iprice">¥5,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="33" data-price="2300" onclick="toggle(this)"><span class="iname">セクションカラー S・M</span><span class="iprice">¥2,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="34" data-price="3300" onclick="toggle(this)"><span class="iname">セクションカラー L・LL</span><span class="iprice">¥3,300</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">リタッチ・カラーサイズ</div>
+    <div class="items">
+      <div class="item" data-id="93" data-price="5500" onclick="toggle(this)"><span class="iname">リタッチカラー</span><span class="iprice">¥5,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="94" data-price="6300" onclick="toggle(this)"><span class="iname">カラー S</span><span class="iprice">¥6,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="95" data-price="6800" onclick="toggle(this)"><span class="iname">カラー M</span><span class="iprice">¥6,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="96" data-price="7300" onclick="toggle(this)"><span class="iname">カラー L</span><span class="iprice">¥7,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="97" data-price="7800" onclick="toggle(this)"><span class="iname">カラー LL</span><span class="iprice">¥7,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="98" data-price="5500" onclick="toggle(this)"><span class="iname">メンズカラー（ベリーショート）</span><span class="iprice">¥5,500</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">ルビオナ</div>
+    <div class="items">
+      <div class="item" data-id="99" data-price="5800" onclick="toggle(this)"><span class="iname">ルビオナ リタッチ</span><span class="iprice">¥5,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="100" data-price="7300" onclick="toggle(this)"><span class="iname">ルビオナ S</span><span class="iprice">¥7,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="101" data-price="7800" onclick="toggle(this)"><span class="iname">ルビオナ M</span><span class="iprice">¥7,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="102" data-price="8300" onclick="toggle(this)"><span class="iname">ルビオナ L</span><span class="iprice">¥8,300</span><span class="icheck"></span></div>
+      <div class="item" data-id="103" data-price="8800" onclick="toggle(this)"><span class="iname">ルビオナ LL</span><span class="iprice">¥8,800</span><span class="icheck"></span></div>
+      <div class="item" data-id="104" data-price="6300" onclick="toggle(this)"><span class="iname">マニキュア S</span><span class="iprice">¥6,300</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">アンブレラ・フェイスフレーミング</div>
+    <div class="items">
+      <div class="item" data-id="35" data-price="4500" onclick="toggle(this)"><span class="iname">アンブレラ S</span><span class="iprice">¥4,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="36" data-price="5000" onclick="toggle(this)"><span class="iname">アンブレラ M</span><span class="iprice">¥5,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="37" data-price="5500" onclick="toggle(this)"><span class="iname">アンブレラ L</span><span class="iprice">¥5,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="38" data-price="6000" onclick="toggle(this)"><span class="iname">アンブレラ LL</span><span class="iprice">¥6,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="39" data-price="4000" onclick="toggle(this)"><span class="iname">インナーカラー</span><span class="iprice">¥4,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="40" data-price="4000" onclick="toggle(this)"><span class="iname">イヤリングカラー</span><span class="iprice">¥4,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="41" data-price="4500" onclick="toggle(this)"><span class="iname">耳下カラー</span><span class="iprice">¥4,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="42" data-price="8000" onclick="toggle(this)"><span class="iname">フェイスフレーミングのみ S・M</span><span class="iprice">¥8,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="43" data-price="9000" onclick="toggle(this)"><span class="iname">フェイスフレーミングのみ L・LL</span><span class="iprice">¥9,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="44" data-price="10500" onclick="toggle(this)"><span class="iname">フェイスフレーミング S</span><span class="iprice">¥10,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="45" data-price="11000" onclick="toggle(this)"><span class="iname">フェイスフレーミング M</span><span class="iprice">¥11,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="46" data-price="11500" onclick="toggle(this)"><span class="iname">フェイスフレーミング L</span><span class="iprice">¥11,500</span><span class="icheck"></span></div>
+    </div>
+  </div>
+
+  <div id="perm" class="panel">
+    <div class="mtitle-wrap"><div class="aline"></div><div class="mtitle">パーマ</div></div>
+    <div class="slabel">ベーシックパーマ</div>
+    <div class="items">
+      <div class="item" data-id="47" data-price="10000" onclick="toggle(this)"><span class="iname">ベーシックパーマ S</span><span class="iprice">¥10,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="48" data-price="10500" onclick="toggle(this)"><span class="iname">ベーシックパーマ M</span><span class="iprice">¥10,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="49" data-price="11000" onclick="toggle(this)"><span class="iname">ベーシックパーマ L</span><span class="iprice">¥11,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="50" data-price="11500" onclick="toggle(this)"><span class="iname">ベーシックパーマ LL</span><span class="iprice">¥11,500</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">デザインパーマ</div>
+    <div class="items">
+      <div class="item" data-id="51" data-price="11000" onclick="toggle(this)"><span class="iname">デザインパーマ S</span><span class="iprice">¥11,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="52" data-price="11500" onclick="toggle(this)"><span class="iname">デザインパーマ M</span><span class="iprice">¥11,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="53" data-price="12000" onclick="toggle(this)"><span class="iname">デザインパーマ L</span><span class="iprice">¥12,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="54" data-price="12500" onclick="toggle(this)"><span class="iname">デザインパーマ LL</span><span class="iprice">¥12,500</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">デジタルパーマ</div>
+    <div class="items">
+      <div class="item" data-id="55" data-price="13000" onclick="toggle(this)"><span class="iname">デジタルパーマ S</span><span class="iprice">¥13,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="56" data-price="13500" onclick="toggle(this)"><span class="iname">デジタルパーマ M</span><span class="iprice">¥13,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="57" data-price="14000" onclick="toggle(this)"><span class="iname">デジタルパーマ L</span><span class="iprice">¥14,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="58" data-price="14500" onclick="toggle(this)"><span class="iname">デジタルパーマ LL</span><span class="iprice">¥14,500</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">その他</div>
+    <div class="items">
+      <div class="item" data-id="59" data-price="4000" onclick="toggle(this)"><span class="iname">ポイントパーマ</span><span class="iprice">¥4,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="60" data-price="12000" onclick="toggle(this)"><span class="iname">ツイスト・スパイラルパーマ</span><span class="iprice">¥12,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="61" data-price="13000" onclick="toggle(this)"><span class="iname">ツイストスパイラルパーマ</span><span class="iprice">¥13,000</span><span class="icheck"></span></div>
+    </div>
+  </div>
+
+  <div id="str" class="panel">
+    <div class="mtitle-wrap"><div class="aline"></div><div class="mtitle">ストレート</div></div>
+    <div class="slabel">縮毛矯正</div>
+    <div class="items">
+      <div class="item" data-id="62" data-price="13000" onclick="toggle(this)"><span class="iname">縮毛リタッチ（3ヶ月）</span><span class="iprice">¥13,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="63" data-price="16000" onclick="toggle(this)"><span class="iname">縮毛矯正 S</span><span class="iprice">¥16,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="64" data-price="17000" onclick="toggle(this)"><span class="iname">縮毛矯正 M</span><span class="iprice">¥17,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="65" data-price="18000" onclick="toggle(this)"><span class="iname">縮毛矯正 L</span><span class="iprice">¥18,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="66" data-price="19000" onclick="toggle(this)"><span class="iname">縮毛矯正 LL</span><span class="iprice">¥19,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="67" data-price="4000" onclick="toggle(this)"><span class="iname">フロントストレート</span><span class="iprice">¥4,000</span><span class="icheck"></span></div>
+    </div>
+    <div class="slabel">その他</div>
+    <div class="items">
+      <div class="item" data-id="68" data-price="22000" onclick="toggle(this)"><span class="iname">ストレートカール</span><span class="iprice">¥22,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="69" data-price="5000" onclick="toggle(this)"><span class="iname">ポイントストレート</span><span class="iprice">¥5,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="70" data-price="13000" onclick="toggle(this)"><span class="iname">テクスチャー S</span><span class="iprice">¥13,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="71" data-price="14000" onclick="toggle(this)"><span class="iname">テクスチャー M</span><span class="iprice">¥14,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="72" data-price="15000" onclick="toggle(this)"><span class="iname">テクスチャー L</span><span class="iprice">¥15,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="73" data-price="16000" onclick="toggle(this)"><span class="iname">テクスチャー LL</span><span class="iprice">¥16,000</span><span class="icheck"></span></div>
+    </div>
+  </div>
+
+  <div id="trmt" class="panel">
+    <div class="mtitle-wrap"><div class="aline"></div><div class="mtitle">トリートメント</div></div>
+    <div class="items">
+      <div class="item" data-id="74" data-price="8000" onclick="toggle(this)"><span class="iname">コモレビ</span><span class="iprice">¥8,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="75" data-price="8000" onclick="toggle(this)"><span class="iname">髪質ケアトリートメント</span><span class="iprice">¥8,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="76" data-price="4500" onclick="toggle(this)"><span class="iname">シャメンヌ</span><span class="iprice">¥4,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="77" data-price="3500" onclick="toggle(this)"><span class="iname">ルベルワン</span><span class="iprice">¥3,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="78" data-price="2500" onclick="toggle(this)"><span class="iname">クイック</span><span class="iprice">¥2,500</span><span class="icheck"></span></div>
+    </div>
+  </div>
+
+  <div id="spa" class="panel">
+    <div class="mtitle-wrap"><div class="aline"></div><div class="mtitle">ヘッドスパ</div></div>
+    <div class="items">
+      <div class="item" data-id="79" data-price="4500" onclick="toggle(this)"><span class="iname">SPA</span><span class="iprice">¥4,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="80" data-price="6500" onclick="toggle(this)"><span class="iname">SPA ロング</span><span class="iprice">¥6,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="81" data-price="1000" onclick="toggle(this)"><span class="iname">クレイスパ クイック</span><span class="iprice">¥1,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="82" data-price="2000" onclick="toggle(this)"><span class="iname">クレイスパ</span><span class="iprice">¥2,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="83" data-price="3500" onclick="toggle(this)"><span class="iname">スパ＋トリートメント クイック</span><span class="iprice">¥3,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="84" data-price="8000" onclick="toggle(this)"><span class="iname">スパ＋トリートメント</span><span class="iprice">¥8,000</span><span class="icheck"></span></div>
+    </div>
+  </div>
+
+  <div id="set" class="panel">
+    <div class="mtitle-wrap"><div class="aline"></div><div class="mtitle">セット</div></div>
+    <div class="items">
+      <div class="item" data-id="85" data-price="2500" onclick="toggle(this)"><span class="iname">シャンプー・ブロー（3,000円未満）</span><span class="iprice">¥2,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="86" data-price="1500" onclick="toggle(this)"><span class="iname">シャンプー・ブロー（5,000円未満）</span><span class="iprice">¥1,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="87" data-price="1000" onclick="toggle(this)"><span class="iname">ブロー（5,000円以上）</span><span class="iprice">¥1,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="88" data-price="1500" onclick="toggle(this)"><span class="iname">ブロー・スタイリング</span><span class="iprice">¥1,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="89" data-price="3500" onclick="toggle(this)"><span class="iname">ハーフアップ</span><span class="iprice">¥3,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="90" data-price="4500" onclick="toggle(this)"><span class="iname">セット</span><span class="iprice">¥4,500</span><span class="icheck"></span></div>
+      <div class="item" data-id="91" data-price="8000" onclick="toggle(this)"><span class="iname">七五三 3・5歳</span><span class="iprice">¥8,000</span><span class="icheck"></span></div>
+      <div class="item" data-id="92" data-price="12000" onclick="toggle(this)"><span class="iname">七五三 7歳</span><span class="iprice">¥12,000</span><span class="icheck"></span></div>
+    </div>
+  </div>
+
+  <div class="footer">価格はすべて税別です。髪の長さ・量によって変動する場合がございます。</div>
+</div>
+
+<div class="cart" id="cart">
+  <div class="chint" id="chint">メニューをタップして合計を確認</div>
+  <div class="ctags" id="ctags"></div>
+  <div class="ctotal" id="ctotal" style="display:none">
+    <div class="ctlabel">合計（税別）</div>
+    <div class="ctamt" id="ctamt">¥0</div>
+  </div>
+  <button class="creset" id="creset" onclick="reset()">リセット</button>
+</div>
+
+<script>
+var sel = {};
+
+function toggle(el) {
+  var id = el.dataset.id;
+  var price = parseInt(el.dataset.price);
+  if (sel[id]) {
+    delete sel[id];
+    el.classList.remove('on');
+  } else {
+    sel[id] = {name: el.querySelector('.iname').textContent, price: price};
+    el.classList.add('on');
+  }
+  render();
+}
+
+function render() {
+  var keys = Object.keys(sel);
+  var hint = document.getElementById('chint');
+  var tags = document.getElementById('ctags');
+  var total = document.getElementById('ctotal');
+  var amt = document.getElementById('ctamt');
+  var reset = document.getElementById('creset');
+
+  if (keys.length === 0) {
+    hint.style.display = '';
+    tags.style.display = 'none';
+    total.style.display = 'none';
+    reset.style.display = 'none';
+    return;
+  }
+
+  hint.style.display = 'none';
+  tags.style.display = 'flex';
+  total.style.display = 'block';
+  reset.style.display = '';
+
+  var sum = 0;
+  tags.innerHTML = '';
+  var max = 3;
+  keys.forEach(function(id, i) {
+    sum += sel[id].price;
+    if (i < max) {
+      var t = document.createElement('div');
+      t.className = 'ctag';
+      t.textContent = sel[id].name;
+      tags.appendChild(t);
+    }
+  });
+  if (keys.length > max) {
+    var m = document.createElement('div');
+    m.className = 'cmore';
+    m.textContent = '+' + (keys.length - max) + '件';
+    tags.appendChild(m);
+  }
+  amt.textContent = '¥' + sum.toLocaleString();
+}
+
+function reset() {
+  sel = {};
+  document.querySelectorAll('.item.on').forEach(function(el){el.classList.remove('on')});
+  render();
+}
+
+function sw(btn, id) {
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on')});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+  btn.classList.add('on');
+  document.getElementById(id).classList.add('on');
+  document.querySelector('.body').scrollTop = 0;
+}
+</script>
+</body>
+</html>
